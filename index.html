@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17324d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="NSG 506 Quizzes">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Four separate NSG 506 practice quizzes with independent progress and saved state.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <title>NSG 506 Quiz Hub</title>
+  <style>
+    :root{
+      --navy:#17324d;--navy-deep:#0f263c;--teal:#167d8d;--blue:#2e74b5;
+      --purple:#6f4a8e;--coral:#b5524f;--ink:#202a35;--muted:#627080;
+      --line:#d7dee7;--bg:#f4f7fa;--card:#fff;--shadow:0 12px 35px rgba(20,48,74,.10);
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;background:var(--bg)}
+    body{margin:0;min-height:100vh;background:
+      radial-gradient(circle at 8% 0%,rgba(22,125,141,.10),transparent 32rem),
+      linear-gradient(180deg,#f8fbfd 0,var(--bg) 50%);color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+    main{width:min(940px,100%);margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 22px calc(54px + env(safe-area-inset-bottom))}
+    .eyebrow{margin:0 0 8px;color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+    h1{margin:0;color:var(--navy);font-size:clamp(30px,5vw,48px);line-height:1.04;letter-spacing:-.035em}
+    .intro{max-width:700px;margin:14px 0 28px;color:var(--muted);font:18px/1.55 Georgia,"Times New Roman",serif}
+    .status{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;padding:7px 11px;border:1px solid #bad9d2;border-radius:999px;background:#effaf6;color:#17634e;font-size:12px;font-weight:750}
+    .status::before{content:"";width:8px;height:8px;border-radius:50%;background:#1f8c6d}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .quiz{position:relative;display:flex;min-height:236px;flex-direction:column;padding:23px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:inherit;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+    .quiz::after{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--tone,var(--teal))}
+    .quiz:active{transform:scale(.985)}
+    .quiz:focus-visible{outline:4px solid #f2b84b;outline-offset:3px}
+    .kicker{color:var(--tone,var(--teal));font-size:12px;font-weight:800;letter-spacing:.075em;text-transform:uppercase}
+    h2{margin:9px 0 10px;color:var(--navy);font-size:23px;line-height:1.15;letter-spacing:-.015em}
+    .desc{margin:0 0 22px;color:var(--muted);font:15.5px/1.52 Georgia,"Times New Roman",serif}
+    .open{display:flex;align-items:center;justify-content:space-between;margin-top:auto;color:var(--tone,var(--teal));font-size:14px;font-weight:800}
+    .arrow{display:grid;width:40px;height:40px;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--tone,var(--teal)) 11%,white);font-size:20px}
+    .foot{margin:26px 2px 0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.55}
+    @media (hover:hover){.quiz:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--tone,var(--teal)) 52%,var(--line));box-shadow:0 18px 42px rgba(20,48,74,.15)}}
+    @media (max-width:700px){main{padding-left:15px;padding-right:15px}.grid{grid-template-columns:1fr}.quiz{min-height:205px;padding:20px}.intro{font-size:17px}}
+    @media (prefers-reduced-motion:reduce){.quiz{transition:none}}
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">RUSH · NSG 506 · Adult Complex Care</p>
+    <h1>Choose a practice quiz</h1>
+    <p class="intro">Each quiz stays separate, keeps its own question bank, and saves progress independently on this device.</p>
+    <div class="status">Offline-ready after the first hosted visit</div>
+
+    <section class="grid" aria-label="Available NSG 506 quizzes">
+      <a class="quiz" style="--tone:#167d8d" href="final-exam-700.html">
+        <span class="kicker">Comprehensive final exam · 700 questions</span>
+        <h2>Course-Grounded Mock Assessment</h2>
+        <p class="desc">Exam, adaptive, and study modes with blueprint-weighted sessions, source-grounded feedback, history, analytics, and backup tools.</p>
+        <span class="open">Open quiz <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="quiz" style="--tone:#2e74b5" href="ecg-mastery-178.html">
+        <span class="kicker">ECG mastery · 178 questions</span>
+        <h2>ECG Strip Identification Mastery</h2>
+        <p class="desc">A larger rhythm-identification bank with clinically recognizable strips and independent mastery progress.</p>
+        <span class="open">Open quiz <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="quiz" style="--tone:#6f4a8e" href="ecg-clinical.html">
+        <span class="kicker">ECG practice · 62 questions</span>
+        <h2>Clinically-Modeled ECG Strips</h2>
+        <p class="desc">Focused strip-identification practice using clinically modeled rhythm presentations and its own saved state.</p>
+        <span class="open">Open quiz <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="quiz" style="--tone:#b5524f" href="trauma-case-studies.html">
+        <span class="kicker">Trauma · 10 high-yield cases</span>
+        <h2>Final Exam Trauma Case Studies</h2>
+        <p class="desc">Progressive case-based practice for trauma priorities, shock, ECG interpretation, ABGs, and clinical judgment.</p>
+        <span class="open">Open quiz <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+    </section>
+
+    <p class="foot">Tip for iPad: when this folder is hosted, open it in Safari and use Share → Add to Home Screen for an app-like shortcut. Saved progress remains in Safari on that iPad unless website data is cleared.</p>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

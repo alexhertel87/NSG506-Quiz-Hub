@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NSG 506 quiz hub icon">
+  <rect width="512" height="512" rx="112" fill="#17324d"/>
+  <path d="M92 158c74-45 135-45 164-14 29-31 90-31 164 14v238c-69-35-124-34-164 4-40-38-95-39-164-4V158Z" fill="#fff"/>
+  <path d="M256 144v256" stroke="#c9d9e6" stroke-width="16"/>
+  <path d="M128 207h80M128 255h80M128 303h80M304 207h80M304 255h80M304 303h80" stroke="#167d8d" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="256" cy="110" r="48" fill="#b5524f"/>
+  <path d="M238 110h36M256 92v36" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+</svg>
