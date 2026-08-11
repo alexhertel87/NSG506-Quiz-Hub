@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<!-- saved from url=(0146)file:///Users/alexhertel/Documents/Codex/2026-08-04/referenced-chatgpt-conversation-this-is-an/outputs/NSG506_Final_Exam_Pass_Planner_Updated.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NSG 506 Final Exam Pass Planner</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #17324d;
+      --teal: #087f8c;
+      --teal-dark: #08606a;
+      --bg: #f3f7f9;
+      --panel: #ffffff;
+      --soft: #eaf4f5;
+      --line: #d6e1e5;
+      --text: #20313f;
+      --muted: #627482;
+      --good: #16794b;
+      --good-bg: #edf8f2;
+      --warn: #8c5a00;
+      --warn-bg: #fff7e7;
+      --bad: #a72b25;
+      --bad-bg: #fff1f0;
+      --shadow: 0 12px 34px rgba(23, 50, 77, .09);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: linear-gradient(180deg, #e8f2f4 0, var(--bg) 360px);
+      line-height: 1.5;
+    }
+
+    button, input { font: inherit; }
+
+    .page {
+      width: min(1120px, calc(100% - 28px));
+      margin: 28px auto 54px;
+    }
+
+    header {
+      padding: 28px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 8px; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.035em; }
+    h2 { margin-bottom: 6px; font-size: 1.3rem; }
+    h3 { margin-bottom: 5px; font-size: 1rem; }
+    header p { max-width: 850px; margin-bottom: 0; opacity: .94; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .card, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card { padding: 16px; }
+    .panel { padding: 22px; }
+
+    .label {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+
+    .value {
+      margin-top: 4px;
+      color: var(--navy);
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sub { margin-top: 2px; color: var(--muted); font-size: .82rem; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(310px, .85fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .stack { display: grid; gap: 16px; }
+    .intro { margin-bottom: 18px; color: var(--muted); }
+
+    .control-block {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    .control-block:first-of-type { padding-top: 0; border-top: 0; }
+
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 9px;
+    }
+
+    .control-head strong { color: var(--navy); }
+    .control-head span { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    input[type="range"] { width: 100%; accent-color: var(--teal); }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 9px 10px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid #aebfc6;
+      border-radius: 9px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .choice-row, .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-row { margin: 11px 0 18px; }
+    .quick-row { margin-top: 9px; }
+
+    button {
+      padding: 9px 13px;
+      color: var(--teal-dark);
+      background: #fff;
+      border: 1px solid #abc2c7;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 750;
+    }
+    button:hover { background: var(--soft); }
+    button[aria-pressed="true"] { color: #fff; background: var(--teal-dark); border-color: var(--teal-dark); }
+    button:focus-visible, input:focus-visible { outline: 3px solid rgba(8, 127, 140, .28); outline-offset: 2px; }
+
+    .result {
+      padding: 18px;
+      background: var(--soft);
+      border-left: 5px solid var(--teal);
+      border-radius: 14px;
+    }
+
+    .result .big {
+      margin: 4px 0;
+      color: var(--navy);
+      font-size: clamp(1.65rem, 4vw, 2.55rem);
+      font-weight: 850;
+      letter-spacing: -.035em;
+      font-variant-numeric: tabular-nums;
+    }
+    .result p { margin-bottom: 0; color: var(--muted); }
+
+    .meter {
+      height: 12px;
+      margin: 12px 0 6px;
+      overflow: hidden;
+      background: #d9e5e8;
+      border-radius: 99px;
+    }
+    .meter > div { height: 100%; width: 0; background: var(--teal); transition: width .18s ease; }
+
+    .guidance {
+      margin-top: 14px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .guidance.good { color: var(--good); background: var(--good-bg); border-color: #a9d8c1; }
+    .guidance.warn { color: var(--warn); background: var(--warn-bg); border-color: #e2c781; }
+    .guidance.bad { color: var(--bad); background: var(--bad-bg); border-color: #e6aaa6; }
+    .guidance p { margin: 4px 0 0; color: var(--text); }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .summary-line:last-child { border-bottom: 0; }
+    .summary-line span:last-child { text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; }
+
+    table { width: 100%; border-collapse: collapse; font-size: .91rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { color: var(--muted); font-size: .76rem; letter-spacing: .045em; text-transform: uppercase; }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .table-wrap { overflow-x: auto; }
+
+    .note {
+      margin: 14px 0 0;
+      padding: 13px 14px;
+      color: var(--muted);
+      background: #f7fafb;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: .86rem;
+    }
+
+    .decision-list { margin: 10px 0 0; padding-left: 20px; }
+    .decision-list li { margin: 8px 0; }
+    .muted { color: var(--muted); }
+
+    @media (max-width: 880px) {
+      .facts { grid-template-columns: 1fr 1fr; }
+      .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .page { width: min(100% - 18px, 1120px); margin-top: 10px; }
+      header, .panel { padding: 18px; border-radius: 16px; }
+      .facts { grid-template-columns: 1fr; }
+      .input-row { grid-template-columns: 1fr 78px; }
+      .summary-line { display: block; }
+      .summary-line span { display: block; }
+      .summary-line span:last-child { margin-top: 2px; text-align: left; }
+    }
+    @media print {
+      body { background: #fff; }
+      header, .card, .panel { box-shadow: none; }
+      button, input[type="range"] { display: none; }
+      .page { width: 100%; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>NSG 506 Final Exam Pass Planner</h1>
+      <p>Uses the confirmed Canvas categories, completed Exam 3 and trauma pre-work, a pending 50-point presentation, and either a 90- or 95-point final.</p>
+    </header>
+
+    <section class="facts" aria-label="Confirmed current grades">
+      <div class="card">
+        <div class="label">Canvas total</div>
+        <div class="value">75.31%</div>
+        <div class="sub">Current displayed total; presentation and final pending</div>
+      </div>
+      <div class="card">
+        <div class="label">Exams</div>
+        <div class="value">75.88%</div>
+        <div class="sub">157.83/208, including Exam 3 at 48.99/61</div>
+      </div>
+      <div class="card">
+        <div class="label">Pre-work</div>
+        <div class="value">91.75%</div>
+        <div class="sub">89/97, including trauma pre-work at 2/2</div>
+      </div>
+      <div class="card">
+        <div class="label">Other categories</div>
+        <div class="value">71.62% / 54%</div>
+        <div class="sub">HESI 106/148 · Arrhythmia 13.5/25</div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <main class="stack">
+        <section class="panel">
+          <h2>Set the two remaining grades</h2>
+          <p class="intro">The target is fixed at 79.5%. Change the final-exam size and presentation estimate to see the minimum final score update immediately.</p>
+
+          <h3>Final exam total points</h3>
+          <div class="choice-row" role="group" aria-label="Final exam total points">
+            <button type="button" class="final-max" data-max="90" aria-pressed="false">90 points</button>
+            <button type="button" class="final-max" data-max="95" aria-pressed="true">95 points</button>
+          </div>
+
+          <div class="control-block">
+            <div class="control-head">
+              <strong>Group presentation</strong>
+              <span id="presentationReadout">49/50 · 98.00%</span>
+            </div>
+            <div class="input-row">
+              <input aria-label="Group presentation score slider" type="range" id="presentationRange" min="0" max="50" step="0.1" value="48" list="likelyPresentationScores">
+              <input aria-label="Group presentation score" type="number" id="presentation" min="0" max="50" step="0.1" value="48">
+              <datalist id="likelyPresentationScores"><option value="45"></option><option value="48"></option><option value="49"></option></datalist>
+            </div>
+            <div class="quick-row" aria-label="Likely presentation scenarios">
+              <button type="button" class="presentation-preset" data-score="45">Conservative 45</button>
+              <button type="button" class="presentation-preset" data-score="48">Expected 48</button>
+              <button type="button" class="presentation-preset" data-score="49">Strong 49</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-head">
+              <strong>Final exam score to test</strong>
+              <span id="finalReadout">79.87/95 · 84.07%</span>
+            </div>
+            <div class="input-row">
+              <input aria-label="Final exam score slider" type="range" id="finalRange" min="0" max="95" step="0.01" value="76.72">
+              <input aria-label="Final exam score" type="number" id="finalScore" min="0" max="95" step="0.01" value="76.72">
+            </div>
+            <div class="quick-row">
+              <button type="button" id="useMinimum">Use exact minimum needed</button>
+              <button type="button" id="useWholePoint">Use next whole-point target</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Scenario comparison</h2>
+          <p class="intro">Exact minimum final scores for the likely presentation range. Values use the full category-weight calculation, not the current Canvas normalization.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Presentation</th>
+                  <th class="num">90-point final</th>
+                  <th class="num">95-point final</th>
+                </tr>
+              </thead>
+              <tbody id="scenarioTable"><tr>
+            <td>45/50 (90%)</td>
+            <td class="num">79.10/90 (87.89%)</td>
+            <td class="num">83.08/95 (87.45%)</td>
+          </tr><tr>
+            <td>48/50 (96%)</td>
+            <td class="num">76.72/90 (85.25%)</td>
+            <td class="num">80.66/95 (84.90%)</td>
+          </tr><tr>
+            <td>49/50 (98%)</td>
+            <td class="num">75.93/90 (84.36%)</td>
+            <td class="num">79.85/95 (84.05%)</td>
+          </tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Calculation detail</h2>
+          <div id="categoryDetail"><div class="table-wrap"><table><thead><tr><th>Category</th><th class="num">Weight</th><th class="num">Grade used</th></tr></thead><tbody><tr><td>Graded HESI case studies</td><td class="num">5%</td><td class="num">106/148 = 71.62%</td></tr><tr><td>Pre-work</td><td class="num">5%</td><td class="num">89/97 = 91.75%</td></tr><tr><td>Exams after tested final</td><td class="num">75%</td><td class="num">237.70/303 = 78.45%</td></tr><tr><td>Arrhythmia exam</td><td class="num">5%</td><td class="num">13.5/25 = 54.00%</td></tr><tr><td>Group presentation</td><td class="num">10%</td><td class="num">49.0/50 = 98.00%</td></tr></tbody></table></div></div>
+          <p class="note" id="formulaNote">Projected grade = 5% × HESI + 5% × Pre-work + 75% × Exams + 5% × Arrhythmia + 10% × Presentation = 79.51%.</p>
+        </section>
+      </main>
+
+      <aside class="stack">
+        <section class="panel">
+          <div class="result" aria-live="polite">
+            <div class="label">Minimum final needed for 79.5%</div>
+            <div class="big" id="requiredFinal">79.85/95 · 84.05%</div>
+            <p id="requiredWhole">Next whole-point target: 80/95 (84.21%)</p>
+          </div>
+
+          <div class="meter" aria-hidden="true"><div id="requiredMeter" style="width: 84.051%;"></div></div>
+          <div class="muted" id="requiredContext">Based on a 49/50 presentation and the confirmed completed grades.</div>
+
+          <div class="guidance good" id="riskBox" aria-live="polite">
+            <h3 id="riskTitle">Continue is favored</h3>
+            <p id="riskText">The needed final is demanding but falls in a playable range. Because withdrawal also delays progression and worsens the spring/summer funding picture, playing it out is favored on these inputs.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Tested outcome</h2>
+          <div class="summary-line"><span>Projected course grade</span><span id="projectedGrade">79.51%</span></div>
+          <div class="summary-line"><span>Margin vs. 79.5%</span><span id="margin">+0.01 points</span></div>
+          <div class="summary-line"><span>Final category after exam</span><span id="examCategoryFinal">78.45% (237.70/303)</span></div>
+          <p class="note">Aim above the mathematical minimum. Canvas rounding and any later grade adjustments should be confirmed with the instructor.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Withdrawal decision context</h2>
+          <ul class="decision-list">
+            <li>Withdrawing and failing were reported to have no material difference for fall aid eligibility; both remain subject to SAP.</li>
+            <li>A spring retake would delay progression and was reported to lose Graduate PLUS access for spring and summer.</li>
+            <li>At 6 credits, the financial-aid estimate was about $6,800 in unsubsidized federal loans per term, with private loans as a possible gap-filler.</li>
+          </ul>
+          <p class="note">This is decision support based on the supplied advising notes—not an official financial-aid determination. Verify loan eligibility, SAP, and program sequencing with Rush before the withdrawal deadline.</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const DATA = Object.freeze({
+        target: 79.5,
+        hesiEarned: 106,
+        hesiPossible: 148,
+        preworkEarned: 89,
+        preworkPossible: 97,
+        examsEarned: 157.83,
+        examsPossible: 208,
+        arrhythmiaEarned: 13.5,
+        arrhythmiaPossible: 25,
+        presentationPossible: 50
+      });
+
+      let finalMax = 90;
+      const $ = id => document.getElementById(id);
+      const clamp = (n, min, max) => Math.min(max, Math.max(min, Number.isFinite(n) ? n : min));
+      const fmt = (n, digits = 2) => Number(n).toFixed(digits);
+      const pct = (earned, possible) => earned / possible * 100;
+
+      function presentationScore() {
+        return clamp(parseFloat($("presentation").value), 0, DATA.presentationPossible);
+      }
+
+      function finalScore() {
+        return clamp(parseFloat($("finalScore").value), 0, finalMax);
+      }
+
+      function fixedContribution(presentation) {
+        return (
+          pct(DATA.hesiEarned, DATA.hesiPossible) * .05 +
+          pct(DATA.preworkEarned, DATA.preworkPossible) * .05 +
+          pct(DATA.arrhythmiaEarned, DATA.arrhythmiaPossible) * .05 +
+          pct(presentation, DATA.presentationPossible) * .10
+        );
+      }
+
+      function requiredFinal(presentation, maximum) {
+        const examCategoryNeeded = (DATA.target - fixedContribution(presentation)) / .75;
+        return examCategoryNeeded / 100 * (DATA.examsPossible + maximum) - DATA.examsEarned;
+      }
+
+      function projectedTotal(presentation, score, maximum) {
+        const examPct = pct(DATA.examsEarned + score, DATA.examsPossible + maximum);
+        return fixedContribution(presentation) + examPct * .75;
+      }
+
+      function syncPresentation(source) {
+        const value = clamp(parseFloat(source.value), 0, DATA.presentationPossible);
+        $("presentation").value = value;
+        $("presentationRange").value = value;
+        update();
+      }
+
+      function syncFinal(source) {
+        const value = clamp(parseFloat(source.value), 0, finalMax);
+        $("finalScore").value = value;
+        $("finalRange").value = value;
+        update();
+      }
+
+      function setFinalMax(nextMax) {
+        finalMax = nextMax;
+        document.querySelectorAll(".final-max").forEach(button => {
+          button.setAttribute("aria-pressed", String(Number(button.dataset.max) === finalMax));
+        });
+        $("finalRange").max = finalMax;
+        $("finalScore").max = finalMax;
+        const minimum = requiredFinal(presentationScore(), finalMax);
+        const nextScore = clamp(Math.ceil(minimum * 100) / 100, 0, finalMax);
+        $("finalRange").value = nextScore;
+        $("finalScore").value = nextScore;
+        update();
+      }
+
+      function riskGuidance(requiredPct) {
+        if (requiredPct > 100) {
+          return {
+            state: "bad",
+            title: "Mathematically unreachable",
+            text: "Strongly consider withdrawing unless an official regrade, recovery option, or course-policy change makes 79.5% reachable."
+          };
+        }
+        if (requiredPct > 95) {
+          return {
+            state: "bad",
+            title: "Very high withdrawal risk",
+            text: "A score above 95% would be a narrow bet relative to the current 75.88% exam category. Compare that risk with the transcript and financial consequences before the deadline."
+          };
+        }
+        if (requiredPct > 88) {
+          return {
+            state: "warn",
+            title: "High-risk but still possible",
+            text: "The passing path requires a major performance jump. Continue only with a concrete final-exam plan and a presentation estimate you trust."
+          };
+        }
+        return {
+          state: "good",
+          title: "Continue is favored",
+          text: "The needed final is demanding but falls in a playable range. Because withdrawal also delays progression and worsens the spring/summer funding picture, playing it out is favored on these inputs."
+        };
+      }
+
+      function renderScenarioTable() {
+        $("scenarioTable").innerHTML = [45, 48, 49].map(presentation => {
+          const r90 = requiredFinal(presentation, 90);
+          const r95 = requiredFinal(presentation, 95);
+          return `<tr>
+            <td>${presentation}/50 (${fmt(pct(presentation, 50), 0)}%)</td>
+            <td class="num">${fmt(r90)}/90 (${fmt(pct(r90, 90))}%)</td>
+            <td class="num">${fmt(r95)}/95 (${fmt(pct(r95, 95))}%)</td>
+          </tr>`;
+        }).join("");
+      }
+
+      function update() {
+        const presentation = presentationScore();
+        const score = finalScore();
+        const required = requiredFinal(presentation, finalMax);
+        const requiredPct = pct(required, finalMax);
+        const wholePoint = Math.ceil(required - 1e-9);
+        const projected = projectedTotal(presentation, score, finalMax);
+        const margin = projected - DATA.target;
+        const examPct = pct(DATA.examsEarned + score, DATA.examsPossible + finalMax);
+
+        $("presentationReadout").textContent = `${fmt(presentation, 1).replace(/\.0$/, "")}/50 · ${fmt(pct(presentation, 50))}%`;
+        $("finalReadout").textContent = `${fmt(score)}/${finalMax} · ${fmt(pct(score, finalMax))}%`;
+        $("requiredFinal").textContent = `${fmt(required)}/${finalMax} · ${fmt(requiredPct)}%`;
+        $("requiredWhole").textContent = `Next whole-point target: ${wholePoint}/${finalMax} (${fmt(pct(wholePoint, finalMax))}%)`;
+        $("requiredMeter").style.width = `${clamp(requiredPct, 0, 100)}%`;
+        $("requiredContext").textContent = `Based on a ${fmt(presentation, 1).replace(/\.0$/, "")}/50 presentation and the confirmed completed grades.`;
+
+        const risk = riskGuidance(requiredPct);
+        $("riskBox").className = `guidance ${risk.state}`;
+        $("riskTitle").textContent = risk.title;
+        $("riskText").textContent = risk.text;
+
+        $("projectedGrade").textContent = `${fmt(projected)}%`;
+        $("margin").textContent = `${margin >= 0 ? "+" : ""}${fmt(margin)} points`;
+        $("examCategoryFinal").textContent = `${fmt(examPct)}% (${fmt(DATA.examsEarned + score)}/${DATA.examsPossible + finalMax})`;
+
+        const categoryRows = [
+          ["Graded HESI case studies", "5%", `${DATA.hesiEarned}/${DATA.hesiPossible} = ${fmt(pct(DATA.hesiEarned, DATA.hesiPossible))}%`],
+          ["Pre-work", "5%", `${DATA.preworkEarned}/${DATA.preworkPossible} = ${fmt(pct(DATA.preworkEarned, DATA.preworkPossible))}%`],
+          ["Exams after tested final", "75%", `${fmt(DATA.examsEarned + score)}/${DATA.examsPossible + finalMax} = ${fmt(examPct)}%`],
+          ["Arrhythmia exam", "5%", `${DATA.arrhythmiaEarned}/${DATA.arrhythmiaPossible} = ${fmt(pct(DATA.arrhythmiaEarned, DATA.arrhythmiaPossible))}%`],
+          ["Group presentation", "10%", `${fmt(presentation, 1)}/50 = ${fmt(pct(presentation, 50))}%`]
+        ];
+
+        $("categoryDetail").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Category</th><th class="num">Weight</th><th class="num">Grade used</th></tr></thead><tbody>${categoryRows.map(row => `<tr><td>${row[0]}</td><td class="num">${row[1]}</td><td class="num">${row[2]}</td></tr>`).join("")}</tbody></table></div>`;
+        $("formulaNote").textContent = `Projected grade = 5% × HESI + 5% × Pre-work + 75% × Exams + 5% × Arrhythmia + 10% × Presentation = ${fmt(projected)}%.`;
+      }
+
+      $("presentationRange").addEventListener("input", event => syncPresentation(event.target));
+      $("presentation").addEventListener("input", event => syncPresentation(event.target));
+      $("finalRange").addEventListener("input", event => syncFinal(event.target));
+      $("finalScore").addEventListener("input", event => syncFinal(event.target));
+
+      document.querySelectorAll(".final-max").forEach(button => {
+        button.addEventListener("click", () => setFinalMax(Number(button.dataset.max)));
+      });
+
+      document.querySelectorAll(".presentation-preset").forEach(button => {
+        button.addEventListener("click", () => {
+          const value = Number(button.dataset.score);
+          $("presentation").value = value;
+          $("presentationRange").value = value;
+          update();
+        });
+      });
+
+      $("useMinimum").addEventListener("click", () => {
+        const value = clamp(Math.ceil(requiredFinal(presentationScore(), finalMax) * 100) / 100, 0, finalMax);
+        $("finalScore").value = value;
+        $("finalRange").value = value;
+        update();
+      });
+
+      $("useWholePoint").addEventListener("click", () => {
+        const value = clamp(Math.ceil(requiredFinal(presentationScore(), finalMax) - 1e-9), 0, finalMax);
+        $("finalScore").value = value;
+        $("finalRange").value = value;
+        update();
+      });
+
+      renderScenarioTable();
+      setFinalMax(90);
+    })();
+  </script>
+
+
+</body></html>
